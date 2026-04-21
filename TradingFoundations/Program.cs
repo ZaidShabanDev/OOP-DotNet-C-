@@ -109,6 +109,130 @@ public class Program
     //}
     #endregion
 
-    #region
+    #region [Class Types]
+
+        #region [ class vs struct]
+        //public static void Main(string[] args)
+        //{
+        //    // ── Reference type (class) ───────────────────────────────
+        //    var classQuote1 = new QuoteClass { Symbol = "EURUSD", Bid = 1.0849m, Ask = 1.0851m };
+        //    var classQuote2 = classQuote1; // both point to the SAME object in memory
+
+        //    classQuote2.Bid = 9.9999m; // modifying through classQuote2...
+
+        //    Console.WriteLine($"classQuote1.Bid = {classQuote1.Bid}"); // 9.9999 — CHANGED!
+        //    Console.WriteLine($"classQuote2.Bid = {classQuote2.Bid}"); // 9.9999
+
+        //    Console.WriteLine();
+
+        //    // ── Value type (struct) ──────────────────────────────────
+        //    var structQuote1 = new QuoteStruct { Symbol = "EURUSD", Bid = 1.0849m, Ask = 1.0851m };
+        //    var structQuote2 = structQuote1; // full COPY — independent
+
+        //    structQuote2.Bid = 9.9999m; // modifying the copy...
+
+        //    Console.WriteLine($"structQuote1.Bid = {structQuote1.Bid}"); // 1.0849 — UNCHANGED
+        //    Console.WriteLine($"structQuote2.Bid = {structQuote2.Bid}"); // 9.9999
+        //}
+        #endregion
+
+        #region [Record]
+        //public static void Main(string[] args)
+        //{
+        //    // ── Record ───────────────────────────────────────────────────
+        //    var confirmation1 = new TradeConfirmation(
+        //            TradeId: "TRD-001",
+        //            Symbol: "EURUSD",
+        //            Price: 1.0851m,
+        //            Volume: 1.0m,
+        //            ExecutedAt: DateTime.UtcNow
+        //        );
+
+        //    // records have value-based equality built in
+        //    var confirmation2 = new TradeConfirmation(
+        //        TradeId: "TRD-001",
+        //        Symbol: "EURUSD",
+        //        Price: 1.0851m,
+        //        Volume: 1.0m,
+        //        ExecutedAt: confirmation1.ExecutedAt
+        //    );
+
+        //    var classQuote1 = new QuoteClass { Symbol = "EURUSD", Bid = 1.0849m, Ask = 1.0851m };
+        //    var classQuote2 = new QuoteClass { Symbol = "EURUSD", Bid = 1.0849m, Ask = 1.0851m };
+
+        //    Console.WriteLine(classQuote1 == classQuote2);     // False - even same values but Concrete (Regular) class doesnt compare values it compares memory.
+        //    Console.WriteLine(confirmation1 == confirmation2); // True — same values
+        //    Console.WriteLine(confirmation1);                  // prints all properties
+
+        //    // non-destructive mutation — creates a NEW record with one field changed
+        //    var amended = confirmation1 with { Volume = 2.0m };
+        //    Console.WriteLine(amended);                        // same everything, Volume = 2.0
+        //    Console.WriteLine(confirmation1.Volume);           // still 1.0 — original unchanged
+        //}
+        #endregion
+
+        #region [sealed, static, abstract]
+        //public static void Main(string[] args)
+        //{
+        //    // ── Sealed ───────────────────────────────────────────────────
+        //    var limits = new RiskLimits();
+        //    Console.WriteLine($"Max position: {limits.MaxPositionSize:C}");
+        //    // new class that inherits RiskLimits → compile error
+
+        //    // ── Static ───────────────────────────────────────────────────
+        //    var spread = SpreadCalculator.Calculate(1.0849m, 1.0851m);
+        //    var points = SpreadCalculator.ToPoints(spread);
+        //    var ok = SpreadCalculator.IsAcceptable(spread);
+
+        //    Console.WriteLine($"Spread: {spread} | Points: {points} | Acceptable: {ok}");
+        //}
+        #endregion
+
+        #region [IDisposable aand the using statement]
+        //public static void Main(string[] args)
+        //{
+        //    // ── IDisposable + using ───────────────────────────────────────
+        //    // 'using' guarantees Dispose() is called even if an exception is thrown
+        //    using (var conn = new ExchangeConnection("PrimeXM"))
+        //    {
+        //        var order = new Order("EURUSD", 1.0851m, 1.0m);
+        //        conn.SendOrder(order);
+        //    } // Dispose() called here automatically
+
+        //    // modern syntax — cleaner, same behavior
+        //    using var conn2 = new ExchangeConnection("FXcubic");
+        //    var order2 = new Order("XAUUSD", 2300m, 0.5m);
+        //    conn2.SendOrder(order2);
+        //    // Dispose() called at end of scope
+        //}
     #endregion
+
+        #region [Boxing and why it kills performance]
+        // BOXING — wrapping a value type in a reference type (heap allocation)
+        // happens silently, costs memory and GC pressure
+
+        public static void ShowBoxingCost()
+        {
+            // BAD — non-generic collection boxes every decimal
+            var badList = new System.Collections.ArrayList();
+            for (int i = 0; i < 100_000; i++)
+            {
+                decimal price = 1.0850m + i * 0.0001m;
+                badList.Add(price); // BOXING — each decimal goes to the heap
+            }
+
+            // GOOD — generic collection, no boxing ever
+            var goodList = new List<decimal>();
+            for (int i = 0; i < 100_000; i++)
+            {
+                decimal price = 1.0850m + i * 0.0001m;
+                goodList.Add(price); // no boxing — stays as value type
+            }
+
+            Console.WriteLine($"Both lists have data. Generic list = zero boxing.");
+        }
+        #endregion
+
+    #endregion
+
 }
