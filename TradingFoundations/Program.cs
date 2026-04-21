@@ -91,6 +91,24 @@ public class Program
     #endregion
 
     #region [SOLID]
+    //public static async Task Main(string[] args)
+    //{
+    //    // swap PrimeXM for FXcubic and NOTHING else changes
+    //    var provider = new FullProvider();
 
+    //    var engine = new TradingEngine(
+    //        quoteProvider: provider,
+    //        orderSubmitter: provider,
+    //        executor: new OrderExecutor(),
+    //        repository: new OrderRepository(),
+    //        notifier: new OrderNotifier()
+    //    );
+
+    //    await engine.PlaceOrderAsync("EURUSD", 1.0m);
+    //    await engine.PlaceOrderAsync("XAUUSD", 0.5m);
+    //}
+    #endregion
+
+    #region
     #endregion
 }
