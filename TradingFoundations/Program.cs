@@ -231,8 +231,39 @@ public class Program
 
             Console.WriteLine($"Both lists have data. Generic list = zero boxing.");
         }
-        #endregion
+    #endregion
 
     #endregion
 
+    #region [Access Modifiers]
+    //public static void Main(string[] args)
+    //{
+    //    var account = new TradingAccount("ACC-001", 10_000m);
+
+    //    // ✅ public — accessible anywhere
+    //    Console.WriteLine($"Account: {account.AccountId}");
+    //    Console.WriteLine($"Balance: {account.Balance:C}");
+
+    //    account.Deposit(5_000m);
+    //    account.Withdraw(2_000m);
+    //    Console.WriteLine($"Balance after transactions: {account.Balance:C}");
+
+    //    // ✅ internal — accessible within same project
+    //    account.RecalculateRisk();
+    //    Console.WriteLine($"Risk score: {account.RiskScore}");
+
+    //    // ❌ private — compile error if you uncomment these
+    //     //account._internalReserve = 0;
+    //     //account._auditLog.Clear();
+
+    //    // ❌ private set on Balance — compile error
+    //    //account.Balance = 999m;
+
+    //    var margin = new MarginAccount("ACC-002", 50_000m, 100m);
+    //    margin.OpenPosition(10_000m);
+    //}
+    #endregion
+
+    #region []
+    #endregion
 }
