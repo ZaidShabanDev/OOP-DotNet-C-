@@ -264,6 +264,77 @@ public class Program
     //}
     #endregion
 
-    #region []
+    #region [memory optimization]
+
+        #region [ Span<T> — zero allocation parsing]
+        //public static void Main(string[] args)
+        //{
+        //    var raw = "EURUSD,1.08490,1.08510";
+
+        //    var slow = TickParser.ParseSlow(raw);
+        //    Console.WriteLine($"Slow parse: {slow.symbol} {slow.bid} {slow.ask}");
+
+        //    var fast = TickParser.ParseFast(raw.AsSpan());
+        //    Console.WriteLine($"Fast parse: {fast.symbol} {fast.bid} {fast.ask}");
+        //}
+        #endregion
+
+        #region [ArrayPool<T> — rent and return buffers]
+        //public static void Main(string[] args)
+        //{
+        //    var prices = Enumerable.Range(1, 1000)
+        //        .Select(i => 1.0850m + i * 0.0001m)
+        //        .ToList();
+
+        //    TickBatchProcessor.ProcessSlow(prices);
+        //    TickBatchProcessor.ProcessFast(prices);
+        //}
+        #endregion
+
+        #region [GC generations]
+        //public static void ExplainGC()
+        //{
+        //    // .NET GC has 3 generations:
+        //    //
+        //    // Gen 0 — new short-lived objects (tick data, temp buffers)
+        //    //         collected very frequently, very fast (~1ms)
+        //    //
+        //    // Gen 1 — objects that survived Gen 0 collection
+        //    //         medium frequency collection
+        //    //
+        //    // Gen 2 — long-lived objects (static data, caches, connection pools)
+        //    //         collected rarely, but pauses can be 10-100ms+
+        //    //         THIS is what kills trading system latency
+        //    //
+        //    // Your job: keep hot path objects in Gen 0
+        //    // How: use structs, Span<T>, ArrayPool — avoid heap allocations on the hot path
+
+        //    Console.WriteLine($"Gen 0 collections: {GC.CollectionCount(0)}");
+        //    Console.WriteLine($"Gen 1 collections: {GC.CollectionCount(1)}");
+        //    Console.WriteLine($"Gen 2 collections: {GC.CollectionCount(2)}");
+        //    Console.WriteLine($"Total memory:      {GC.GetTotalMemory(false) / 1024 / 1024} MB");
+        //}
+        #endregion
+
+        #region [ValueTask]
+        //public static async Task Main(string[] args)
+        //{
+        //    // ── ValueTask vs Task ─────────────────────────────────────────
+        //    var cache = new PriceCache();
+
+        //    // cache hit — ValueTask returns with zero allocation
+        //    var price1 = await cache.GetPriceFastAsync("EURUSD");
+        //    Console.WriteLine($"Cached price: {price1}");
+
+        //    // cache miss — goes async, allocates only when needed
+        //    var price2 = await cache.GetPriceFastAsync("GBPUSD");
+        //    Console.WriteLine($"Fetched price: {price2}");
+
+        //    // GC stats after all this
+        //    ExplainGC();
+        //}
+        #endregion
+
     #endregion
+
 }
