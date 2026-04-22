@@ -371,4 +371,14 @@ public class Program
     //    //await ThreadingDemo.DemoWithExceptionHandling();
     //}
     #endregion
+
+    #region [Thread Safety Toolkit]
+    public static async Task Main(string[] args)
+    {
+        await ThreadSafetyToolkit.ShowConcurrentDictionary();
+        await ThreadSafetyToolkit.ShowSemaphoreSlim();
+        await ThreadSafetyToolkit.ShowChannel();
+        await ThreadSafetyToolkit.ShowVolatile();
+    }
+    #endregion
 }
