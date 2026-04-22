@@ -373,12 +373,19 @@ public class Program
     #endregion
 
     #region [Thread Safety Toolkit]
-    public static async Task Main(string[] args)
+    //public static async Task Main(string[] args)
+    //{
+    //    await ThreadSafetyToolkit.ShowConcurrentDictionary();
+    //    await ThreadSafetyToolkit.ShowSemaphoreSlim();
+    //    await ThreadSafetyToolkit.ShowChannel();
+    //    await ThreadSafetyToolkit.ShowVolatile();
+    //}
+    #endregion
+
+    #region [LINQ]
+    public static void Main(string[] args)
     {
-        await ThreadSafetyToolkit.ShowConcurrentDictionary();
-        await ThreadSafetyToolkit.ShowSemaphoreSlim();
-        await ThreadSafetyToolkit.ShowChannel();
-        await ThreadSafetyToolkit.ShowVolatile();
+        LinqDemo.Run();
     }
     #endregion
 }
